@@ -1,5 +1,7 @@
 import mysql.connector as mycon
 from datetime import date,timedelta
+from tabulate import tabulate
+
 print("Program Started")
 
 con = mycon.connect(host="localhost",user="root",passwd="",database="todo_db")
@@ -19,7 +21,13 @@ def add_task():
 def view_tasks():
     cur.execute("SELECT * FROM tasks")
     data = cur.fetchall()
-    print(data)
+    
+    # showing data in tabular form
+    print(tabulate(data, headers=["ID", "Task Name", "Category", "Priority", "Deadline", "Status"], tablefmt="simple_grid"))
+    # for r in data:
+    #     print("\n",r[0],"\t", r[1],"\t", r[2],"\t", r[3],"\t", r[4],"\t", r[5])
+    #     print()
+
 
 def mark_completed():
     task_id = int(input("Enter task ID: "))
@@ -34,7 +42,8 @@ def view_today():
                     
     cur.execute("SELECT * FROM tasks WHERE deadline=%s",(today,))
     data = cur.fetchall()
-    print(data)
+    # print(data)
+    print(tabulate(data, headers=["ID", "Task Name", "Category", "Priority", "Deadline", "Status"], tablefmt="simple_grid"))
 
 def view_week():
     today = date.today()
@@ -42,21 +51,24 @@ def view_week():
                     
     cur.execute("SELECT * FROM tasks WHERE deadline BETWEEN %s AND %s",(today, week))
     data = cur.fetchall()
-    print(data)
+    # print(data)
+    print(tabulate(data, headers=["ID", "Task Name", "Category", "Priority", "Deadline", "Status"], tablefmt="simple_grid"))
 
 def view_category():
-    cate = input("Enter category: ")
+    cate = "%"+input("Enter category: ")+"%"
                     
-    cur.execute("SELECT * FROM tasks WHERE category=%s", (cate,))
+    cur.execute("SELECT * FROM tasks WHERE category LIKE %s", (cate,))
     data = cur.fetchall()
-    print(data)
+    # print(data)
+    print(tabulate(data, headers=["ID", "Task Name", "Category", "Priority", "Deadline", "Status"], tablefmt="simple_grid"))
 
 def view_deadline():
     ded = input("enter deadline(YYYY-MM-DD):")
 
     cur.execute("SELECT * FROM tasks WHERE deadline=%s",(ded,))
     data = cur.fetchall()
-    print(data)
+    print(tabulate(data, headers=["ID", "Task Name", "Category", "Priority", "Deadline", "Status"], tablefmt="simple_grid"))
+    # print(data)
                     
 def call():
     while True:
